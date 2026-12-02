@@ -1,0 +1,56 @@
+body[data-unit='p3'], [data-u='p3'] {
+  --acento:#076e67; --acento-suave:#d9f3ed; --acento-tinta:#076e67;
+}
+:root[data-theme='dark'] :is(body[data-unit='p3'], [data-u='p3']) {
+  --acento:#73d7c6; --acento-suave:#143438; --acento-tinta:#73d7c6;
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme='light']) :is(body[data-unit='p3'], [data-u='p3']) {
+    --acento:#73d7c6; --acento-suave:#143438; --acento-tinta:#73d7c6;
+  }
+}
+.recorrido h2 { margin:0; font-size:1.18rem; line-height:1.3; }
+.pantalla { width:100%; display:block; }
+.pantalla text { font-family:var(--f-mono); }
+.pantalla-titulo { font-size:10px; fill:#c7d7e4; letter-spacing:.09em; }
+.bit { fill:#d3e4f3; font-size:12px; }
+.pasos-onda { display:flex; flex-wrap:wrap; gap:5px; }
+.pasos-onda button { min-height:40px; flex:1; background:var(--superficie); border:1px solid var(--linea); color:var(--tinta-2); padding:6px 8px; font-size:.9rem; font-weight:600; cursor:pointer; border-radius:var(--r-2); }
+.pasos-onda button[aria-pressed="true"] { background:var(--acento-suave); border-color:var(--acento); color:var(--acento); }
+.recorrido figcaption { min-height:4.3em; }
+.pie-guia { padding-top:24px; margin-top:36px; border-top:1px solid var(--linea); font-size:.9rem; color:var(--tenue); }
+.goals { padding-bottom:14px; }
+.goals a, .links-apunte a, .vinculo-teoria a { font-size:.93rem; }
+.lecture-icon, .lesson-glyph { color: var(--acento); }
+.traza { height:75px; background:repeating-linear-gradient(0deg,transparent 0 13px,var(--grid) 13px 14px),repeating-linear-gradient(90deg,transparent 0 13px,var(--grid) 13px 14px); border:1px solid var(--linea); position:relative; overflow:hidden; }
+.traza::after { content:''; position:absolute; inset:9px 5px; background:var(--acento); clip-path:polygon(0 49%, 15% 49%, 20% 62%, 26% 32%, 34% 82%, 42% 7%, 51% 88%, 59% 24%, 67% 66%, 74% 41%, 80% 49%, 100% 49%, 100% 53%, 80% 53%, 74% 46%, 67% 74%, 59% 34%, 51% 98%, 42% 17%, 34% 92%, 26% 41%, 20% 70%, 15% 53%, 0 53%); }
+.done-row { display:flex; flex-wrap:wrap; gap:8px; }
+.ex-prompt { margin-top:12px; }
+.exercise .vinculo-teoria { margin:14px 0 0; }
+.estaciones { display:grid; gap:22px; }
+.calculadora { padding:18px; background:var(--superficie); border:1px solid var(--linea); border-top:3px solid var(--acento); }
+.calculadora h3 { margin:0 0 10px; }
+.calculadora p { font-size:1rem; }
+.calculadora label { display:grid; grid-template-columns:1fr auto; gap:0 12px; align-items:baseline; font-size:.93rem; font-weight:600; margin:12px 0; }
+.calculadora output { font-family:var(--f-mono); color:var(--acento); }
+.calculadora input[type=range] { grid-column:1/-1; width:100%; margin:0; height:32px; accent-color:var(--acento); }
+.calculadora .resultado { margin:12px 0 0; padding:10px 12px; background:var(--acento-suave); border-left:3px solid var(--acento); }
+.calculadora svg { width:100%; background:var(--fondo); border:1px solid var(--linea); display:block; margin:12px auto; }
+.qpsk-dibujo svg { max-height:210px; }
+.calculadora svg text { fill:var(--tinta-2); font:12px var(--f-mono); }
+.calculadora .eje { stroke:var(--tenue); fill:none; }
+.calculadora .guia { stroke:var(--linea); fill:none; stroke-dasharray:4 3; }
+.calculadora .onda { stroke:var(--acento); stroke-width:2.4; fill:none; }
+.calculadora .punto { fill:var(--tenue); }
+.calculadora .elegido { fill:var(--acento); }
+.calculadora .bits-input { grid-column:1/-1; width:min(100%,19rem); padding:8px 10px; border:1px solid var(--linea); background:var(--fondo); color:var(--tinta); font:1rem var(--f-mono); }
+.lista-recursos { display:grid; list-style:none; gap:9px; padding:0!important; }
+.lista-recursos li { margin:0; max-width:none; border:1px solid var(--linea); background:var(--superficie); }
+.lista-recursos li>a, .lista-recursos li>div { display:block; padding:14px 16px; text-decoration:none; color:var(--tinta); }
+.lista-recursos li>a:hover { background:var(--acento-suave); }
+.lista-recursos strong { display:block; }
+.recurso-tipo,.ref-documento { font-size:.87rem; color:var(--tenue); }
+.lista-recursos .links-apunte { display:flex; flex-wrap:wrap; gap:16px; margin:6px 0 0; }
+.tarjeta summary { cursor:pointer; padding:12px; min-height:44px; font-weight:600; font-size:1rem; }
+.tarjeta[open] summary { background:var(--acento-suave); }
+.tarjeta p { padding:12px; margin:0; font-size:.98rem; }
