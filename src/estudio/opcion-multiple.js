@@ -1,5 +1,6 @@
 // Preguntas de repaso. Las opciones se barajan para que la posición no delate la respuesta.
 import { $, shuffle } from '../nucleo/dom.js';
+import { figura } from '../ui/figura.js';
 import { repintar } from '../nucleo/router.js';
 import { preguntaPorId, modulo } from '../temario/indice.js';
 import { registrar } from './progreso.js';
@@ -7,12 +8,16 @@ import { registrar } from './progreso.js';
 const LETRAS = 'ABCDEF';
 
 // mode 'inline' / 'review': corrige cada pregunta al responder. 'exam': corrige todo al final. from: false oculta la lección de origen.
-export function montarCuestionario(el, qs, { mode, onFinish, from } = {}) {
-  const orden = Object.fromEntries(qs.map((q) => [q.id, shuffle(q.o.map((_, i) => i))]));
+export function montarCuestionario(el, qs, { mode, onFinish, from, onAnswer, seleccion, inicio = 1 } = {}) {
+  const orden = Object.fromEntries(qs.map(q => {
+    const indices = q.o.map((_, i) => i);
+    return [q.id, q.tipo === 'vf' ? indices : shuffle(indices)];
+  }));
   el.innerHTML = `<ol class="quiz ${mode}">${qs.map((q, n) => `
     <li class="q" data-id="${q.id}">
       <fieldset>
-        <legend><span class="q-n">${n + 1}.</span> ${q.q}${q.exam ? '<span class="q-src px">tomada en parcial</span>' : ''}${q.src ? `<span class="q-src">${q.src}</span>` : ''}${mode !== 'inline' && from !== false ? `<span class="q-from">${q.lesson.title}</span>` : ''}</legend>
+        <legend><span class="q-n">${n + inicio}.</span> ${q.q}${q.exam ? '<span class="q-src px">tomada en parcial</span>' : ''}${q.src ? `<span class="q-src">${q.src}</span>` : ''}${mode !== 'inline' && from !== false ? `<span class="q-from">${q.lesson.title}</span>` : ''}</legend>
+        ${q.figura ? figura(q.figura) : ''}
         <div class="q-opts">${orden[q.id].map((i, k) => `
           <label class="opt"><input type="radio" name="q-${q.id}" value="${i}"><span class="opt-l" aria-hidden="true">${LETRAS[k]}</span><span class="opt-t">${q.o[i]}</span></label>`).join('')}
         </div>
@@ -39,7 +44,16 @@ export function montarCuestionario(el, qs, { mode, onFinish, from } = {}) {
   if (mode !== 'exam') {
     el.querySelectorAll('.q').forEach((li) => {
       const q = preguntaPorId[li.dataset.id];
-      li.addEventListener('change', (e) => registrar(q, corregir(li, q, +e.target.value)));
+      const anterior = seleccion?.[q.id];
+      if (Number.isInteger(anterior) && orden[q.id].includes(anterior)) {
+        li.querySelector(`input[value="${anterior}"]`).checked = true;
+        corregir(li, q, anterior);
+      }
+      li.addEventListener('change', e => {
+        const elegida = Number(e.target.value);
+        registrar(q, corregir(li, q, elegida));
+        onAnswer?.(q, elegida);
+      });
     });
     return;
   }

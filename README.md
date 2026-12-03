@@ -2,11 +2,13 @@
 
 Guía de estudio de Comunicaciones de Datos para estudiantes de la Universidad Tecnológica Nacional, Facultad Regional Tucumán.
 
-**[Abrir la guía](https://damianblock.github.io/comunicando-ando/)** · [Primera lección](https://damianblock.github.io/comunicando-ando/#/sistema-de-comunicacion) · [Exámenes resueltos](https://damianblock.github.io/comunicando-ando/#/parciales)
+**[Abrir la guía](https://damianblock.github.io/comunicando-ando/)** · [Práctica por unidad](https://damianblock.github.io/comunicando-ando/#/practica) · [Exámenes resueltos](https://damianblock.github.io/comunicando-ando/#/parciales)
 
 ## Para estudiar
 
-Las diez unidades reúnen 41 lecciones. Cada lección enlaza las páginas del apunte de la cátedra, desarrolla un ejemplo y propone dos preguntas con corrección explicada. El índice permite buscar temas como Fourier, Hamming o QAM.
+Las diez unidades reúnen 41 lecciones. Cada lección enlaza las páginas del apunte de la cátedra, desarrolla un ejemplo y propone preguntas con corrección explicada. Las unidades 1 a 5 incorporan las figuras de los materiales HTML junto a cada tema. Sus 167 preguntas adicionales se pueden responder en la lección, en las tandas de práctica o en los cuestionarios. Los errores quedan en Repasar.
+
+La práctica de las unidades 2 a 5 incluye 23 tipos de ejercicios numéricos. Cada uno permite comprobar resultados, consultar los pasos de la resolución y generar una variante con otros datos. La práctica de la unidad 1 se concentra en preguntas conceptuales.
 
 El archivo de evaluaciones contiene 84 consignas en 14 fichas. Cada ficha identifica el material de origen y su tipo. Incluye parciales, recuperatorios, el integral total de marzo de 2026 y material de práctica. Las resoluciones y los simulacros son ayudas de estudio elaboradas para la guía.
 

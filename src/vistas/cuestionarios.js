@@ -1,5 +1,5 @@
 // Práctica con preguntas: cuestionario de un módulo, simulacro de cada parcial, repaso de lo fallado e integral con reloj.
-import { $, shuffle } from '../nucleo/dom.js';
+import { $, esc, shuffle } from '../nucleo/dom.js';
 import { PARCIALES, PREGUNTAS, preguntaPorId, parcial, leccionesDe, modulosDe, modulo } from '../temario/indice.js';
 import { montarCuestionario } from '../estudio/opcion-multiple.js';
 import { respuestas, mejores, guardarMejor, paraRepasar, siguienteLeccion } from '../estudio/progreso.js';
@@ -49,12 +49,15 @@ export function vistaSimulacro(main, uid) {
 export function vistaRepaso(main) {
   document.title = 'Repasar, Comunicando Ando';
   const ids = paraRepasar();
-  const qs = ids.map((id) => preguntaPorId[id]);
+  const qs = ids.map(id => preguntaPorId[id]).filter(Boolean);
+  const calculos = ids.map(id => respuestas[id].calculo).filter(Boolean);
   main.innerHTML = `
     <article class="lesson quiz-page">
       <h1>Repasar</h1>
-      ${ids.length ? `<p class="tldr">${ids.length === 1 ? 'Esta es la pregunta que respondiste mal' : `Estas son las ${ids.length} preguntas que respondiste mal`} la última vez. Cuando aciertes una, sale de la lista.</p><div class="quiz-mount"></div>`
-        : `<p class="tldr">No tenés preguntas pendientes. Cada vez que falles una, en una lección, un cuestionario o un simulacro, aparece acá para que la vuelvas a intentar.</p>
+      ${ids.length ? `<p class="tldr">Volvé a intentar las actividades pendientes. Al resolverlas bien, salen de tu lista.</p>
+        ${calculos.length ? `<h2>Ejercicios de cálculo</h2><ul class="lista-recursos">${calculos.map(c => `<li><a href="#/practica/${esc(c.modulo)}/${esc(c.id)}"><span class="recurso-tipo">Unidad ${esc(modulo(c.modulo).number)}</span><strong>${esc(c.titulo)}</strong></a></li>`).join('')}</ul>` : ''}
+        ${qs.length ? '<h2>Preguntas</h2><div class="quiz-mount"></div>' : ''}`
+        : `<p class="tldr">No tenés actividades pendientes. Acá vas a encontrar las preguntas y los cálculos que necesites volver a practicar.</p>
            <p class="acciones">${PARCIALES.map((u, i) => `<a class="btn${i ? '' : ' primary'}" href="#/simulacro/${u.id}">Simulacro · ${u.name}</a>`).join('')}<a class="btn" href="#/integral">Integral</a></p>`}
     </article>`;
   if (qs.length) montarCuestionario($('.quiz-mount', main), qs, { mode: 'review' });

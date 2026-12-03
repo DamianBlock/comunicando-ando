@@ -2,7 +2,7 @@
 // Mobile-first: en pantallas chicas todo se alcanza desde el dock y el cajón; desde 1024 px el índice queda fijo al costado.
 import { $, esc, norm, irA } from '../nucleo/dom.js';
 import { rutaActual } from '../nucleo/router.js';
-import { PARCIALES, MODULOS, LECCIONES, leccionesDe, etiqueta } from '../temario/indice.js';
+import { PARCIALES, MODULOS, LECCIONES, leccionesDe, etiqueta, unidadesConPractica } from '../temario/indice.js';
 import { hechas, mejores, hechasDe, paraRepasar, alCambiarProgreso } from '../estudio/progreso.js';
 import { icono } from './iconos.js';
 
@@ -15,6 +15,7 @@ const escritorio = matchMedia('(min-width: 1024px)');
 
 // Las mismas herramientas en la barra (escritorio), en el cajón y, las principales, en el dock
 const HERRAMIENTAS = [
+  ['#/practica', 'Práctica', 'abiertas'],
   ['#/parciales', 'Exámenes', 'parciales'],
   ['#/resumenes', 'Apuntes', 'resumenes'],
   ['#/diagramas', 'Laboratorio', 'graficas'],
@@ -59,12 +60,14 @@ export function pintarIndice() {
       const visibles = todas.filter((l) => !q || norm([l.title, l.intro, ...l.sections.map(s => s.title), m.title].join(' ')).includes(q));
       n += visibles.length;
       if (!visibles.length) continue;
-      const abierto = q || visibles.some((l) => l.id === actual) || actual === `quiz/${m.id}`;
+      const enPractica = actual.split('/')[0] === 'practica' && actual.split('/')[1] === m.id;
+      const abierto = q || enPractica || visibles.some((l) => l.id === actual) || actual === `quiz/${m.id}`;
       mods += `<details class="ind-mod" ${abierto ? 'open' : ''}>
         <summary><span class="ind-tag">${etiqueta(m)}</span><span class="ind-tit">${m.title}</span><span class="ind-cuenta">${hechasDe(m.id)}/${todas.length}</span></summary>
         <ol>${visibles.map((l) => `<li><a class="ind-link${hechas.has(l.id) ? ' hecha' : ''}" href="#/${l.id}" data-id="${l.id}">
           <span class="ind-n">${LECCIONES.indexOf(l) + 1}</span><span>${l.title}</span>${hechas.has(l.id) ? '<span class="sr-only"> (completada)</span>' : ''}</a></li>`).join('')}
           ${q ? '' : `<li><a class="ind-link ind-quiz" href="#/quiz/${m.id}" data-id="quiz/${m.id}"><span class="ind-n" aria-hidden="true">?</span><span>Cuestionario del módulo</span>${mejores[m.id] != null ? `<span class="ind-nota">${mejores[m.id]}%</span>` : ''}</a></li>`}
+          ${!q && unidadesConPractica.has(m.id) ? `<li><a class="ind-link ind-quiz" href="#/practica/${m.id}" data-id="practica/${m.id}"><span class="ind-n" aria-hidden="true">✎</span><span>Práctica por unidad</span></a></li>` : ''}
         </ol></details>`;
     }
     if (mods) html += `<section class="ind-parcial" data-u="${u.id}"><h2><span class="estereotipo">«${u.title.toLowerCase()}»</span>${u.name}</h2>${mods}</section>`;

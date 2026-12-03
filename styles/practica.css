@@ -1,0 +1,51 @@
+/* Figuras del material de estudio, al lado del texto o de la pregunta que las utiliza. */
+.figuras-leccion {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 16px;
+  margin: 16px 0 24px;
+}
+.figura-apunte { min-width: 0; margin: 0; }
+.figura-apunte > a {
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  overflow: hidden;
+  border: 1px solid var(--linea);
+  background: white;
+  cursor: zoom-in;
+}
+.figura-apunte img { width: 100%; height: auto; max-height: 470px; object-fit: contain; }
+.figura-apunte figcaption { margin: 7px 0 0; font-size: .9rem; line-height: 1.5; color: var(--tinta-2); }
+.q .figura-apunte { margin: 0 0 14px; }
+.mas-preguntas, .pasos-calculo { border: 1px solid var(--linea); background: var(--superficie); }
+.mas-preguntas > summary, .pasos-calculo > summary {
+  padding: 12px 16px; color: var(--acento); font-weight: 650; cursor: pointer;
+}
+.quiz-adicional { padding: 4px 12px; }
+.inicio-practicar { margin: 14px 0 0; font-size: .96rem; }
+.pagina-practica h2 { margin-top: 1.65em; }
+.pagina-practica .acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.indice-practica, .tipos-practica { grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr)); }
+.indice-practica li { border-top: 3px solid var(--acento); }
+.pagina-practica .lista-recursos a { height:100%; }
+.datos-practica { display: block; margin-top: 4px; color: var(--tenue); font-size: .92rem; }
+.pos-practica { font: 500 .92rem var(--f-mono); color: var(--tenue); }
+.pagina-practica .volver-practica { margin: 24px 0; }
+.enunciado-calculo { font-size: 1.15rem; white-space: pre-line; }
+.form-calculo { border: 1px solid var(--linea); border-top: 3px solid var(--acento); background: var(--superficie); padding: clamp(14px, 3vw, 24px); margin: 20px 0 14px; }
+.campos-calculo { display: grid; gap: 8px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.campos-calculo label { display: grid; align-content: start; gap: 5px; font-size: .98rem; font-weight: 600; }
+.magnitud { display: flex; align-items: center; gap: 8px; }
+.magnitud > span { color: var(--tinta-2); font: .94rem var(--f-mono); }
+.magnitud input { width: 100%; min-width: 0; border: 1px solid var(--tenue); border-radius: var(--r-2); background: var(--fondo); padding: 8px 10px; }
+.campos-calculo input[aria-invalid=true] { border-color: var(--error); }
+.campos-calculo [data-marca] { color: var(--ok); }
+.campos-calculo label:has(input[aria-invalid=true]) [data-marca] { color: var(--error); }
+.form-calculo .ayuda-calculo { font-size: .88rem; color: var(--tenue); margin: 14px 0; }
+.form-calculo .feedback-calculo { margin: 12px 0 0; font-weight: 600; }
+.feedback-calculo:empty { display:none; }
+.pasos-calculo ol { margin: 0; padding: 0 24px 16px 42px; }
+.pasos-calculo li { padding: 7px 0; }
+.pasos-calculo li p { margin: 4px 0; white-space: pre-line; }
+.pasos-calculo .cuenta { margin: 6px 0 0; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--acento-suave); font: .93rem/1.6 var(--f-mono); }

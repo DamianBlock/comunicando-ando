@@ -18,8 +18,9 @@ export function alternarHecha(id) {
   return hechas.has(id);
 }
 
-export function registrar(q, ok) {
+export function registrar(q, ok, calculo) {
   respuestas[q.id] = { ok, tries: (respuestas[q.id]?.tries || 0) + 1 };
+  if (calculo && !ok) respuestas[q.id].calculo = calculo;
   almacen.guardar('comunicando-answers', respuestas);
   avisar();
 }
@@ -30,7 +31,7 @@ export function guardarMejor(modId, pct) {
   avisar();
 }
 
-export const paraRepasar = () => Object.keys(respuestas).filter((id) => preguntaPorId[id] && !respuestas[id].ok);
+export const paraRepasar = () => Object.keys(respuestas).filter(id => !respuestas[id].ok && (preguntaPorId[id] || respuestas[id].calculo));
 export const hechasDe = (modId) => leccionesDe(modId).filter((l) => hechas.has(l.id)).length;
 export const siguienteLeccion = () => LECCIONES.find((l) => !hechas.has(l.id)) || LECCIONES[0];
 

@@ -4,6 +4,7 @@ import { rutaActual } from './nucleo/router.js';
 import { LECCIONES, modulo } from './temario/indice.js';
 import { montarArmazon, pintarIndice, cerrarMenu, enfocarBusqueda } from './ui/armazon.js';
 import { vistaInicio } from './vistas/inicio.js';
+import { vistaPractica } from './vistas/practica.js';
 import { vistaLeccion } from './vistas/leccion.js';
 import { vistaCuestionarioModulo, vistaSimulacro, vistaRepaso, vistaIntegral } from './vistas/cuestionarios.js';
 import { vistaParciales, vistaFichas, vistaApuntes, vistaLaboratorio } from './vistas/recursos.js';
@@ -23,6 +24,7 @@ function resolver() {
   else if (raiz === 'quiz' && modulo(arg)) vistaCuestionarioModulo(main, modulo(arg));
   else if (raiz === 'simulacro') vistaSimulacro(main, arg);
   else if (raiz === 'repaso') vistaRepaso(main);
+  else if (raiz === 'practica') vistaPractica(main, arg);
   else if (raiz === 'integral') limpiar = vistaIntegral(main);
   else if (raiz === 'parciales') vistaParciales(main, arg);
   else if (raiz === 'fichas') vistaFichas(main);
